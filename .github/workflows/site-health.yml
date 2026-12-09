@@ -19,6 +19,10 @@ jobs:
           SITE=https://www.nullandvoid.ca
           FAIL=0; REPORT=""
           bad(){ REPORT="$REPORT\n- $1"; FAIL=1; }
+          echo "Home page response headers:"; curl -sSI "$SITE/" | grep -iE '^(HTTP|server|cf-mitigated|cf-ray|location)' || true
+          if curl -sSI "$SITE/" | grep -qi '^cf-mitigated: challenge'; then
+            bad "Cloudflare is challenging automated visitors (cf-mitigated: challenge) — Bot Fight Mode / Block AI bots / Security Level. Real browsers and verified search bots still get through, but checkers, link previews and AI assistants don't."
+          fi
           # apex redirects to www over HTTPS
           LOC=$(curl -sSI -o /dev/null -w '%{redirect_url}' https://nullandvoid.ca/ || true)
           case "$LOC" in https://www.nullandvoid.ca*) ;; *) bad "apex https://nullandvoid.ca/ does not redirect to www (got '$LOC')";; esac

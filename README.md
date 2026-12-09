@@ -1,43 +1,32 @@
-# Null&Void Analytics Inc. — Website
+# nullandvoid.ca — December 2026 redesign
 
-Static HTML website for nullandvoid.ca — deployable to GitHub Pages.
+Static site, hosted on GitHub Pages behind Cloudflare DNS. No build step, no frameworks, no third-party scripts or trackers. Fonts are self-hosted (SIL Open Font License, see `assets/fonts`).
 
 ## Pages
+| File | Purpose |
+|---|---|
+| index.html | Home |
+| services.html | Five services, pricing bands |
+| sectors.html | Public safety, health, First Nations, transit, non-profits and small business |
+| work.html | Current engagement, experience, case-study policy |
+| about.html | People, principles, company details |
+| government.html | Supplier details for procurement officers |
+| support.html | Block hours and retainers |
+| insights.html + blog-*.html | Essays |
+| contact.html | Contact form that opens the visitor's email app |
+| data-governance.html, privacy-policy.html | Policies |
+| 404.html | Not-found page (GitHub Pages uses it automatically) |
+| healthcare/justice/first-nations/transit/power-platform/portfolio/blog.html | Redirects from old addresses |
+| sitemap.xml, robots.txt, llms.txt | Search engines and AI assistants |
 
-### Main
-- `index.html` — Homepage
+## How it is hosted
+- **GitHub Pages** serves this repository (branch `main`, root folder). Every commit to `main` republishes the site within a minute or two.
+- The `CNAME` file holds `www.nullandvoid.ca` — the primary address. Do not delete it. `nullandvoid.ca` redirects to `www`.
+- **Cloudflare** runs DNS for nullandvoid.ca in front of GitHub Pages.
 
-### Services
-- `healthcare.html` — Healthcare & PHSA analytics
-- `justice.html` — Justice & Public Safety analytics
-- `first-nations.html` — First Nations & Indigenous analytics
-- `transit.html` — Transit & Transportation analytics
-- `power-platform.html` — Power Platform (PowerApps, Power Automate, Power Pages, Dataverse)
+## Cloudflare settings
+- Scrape Shield → Email Address Obfuscation → **Off** (otherwise emails show as "[email protected]").
+- SSL/TLS → Full (strict).
 
-### Company
-- `about.html` — About Null&Void Analytics
-- `portfolio.html` — Project portfolio (6 case studies)
-- `blog.html` — Blog index + add-post widget
-- `blog-pbi-fails.html` — Blog post 1
-- `blog-ocap.html` — Blog post 2
-- `blog-ed-analytics.html` — Blog post 3
-- `data-governance.html` — Data Governance Policy
-- `privacy-policy.html` — Privacy Policy
-
-## Deployment to GitHub Pages
-
-1. Create a GitHub repository (public)
-2. Upload all HTML files to the root of the repository
-3. Go to Settings → Pages → Source: Deploy from branch → main → / (root)
-4. Your site will be live at `https://[username].github.io/[repo-name]`
-
-For custom domain (nullandvoid.ca):
-1. In Cloudflare, add a CNAME record: `www` → `[username].github.io`
-2. Add an A record: `@` → GitHub Pages IPs (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153)
-3. In GitHub Pages settings, add custom domain: `nullandvoid.ca`
-4. Enable "Enforce HTTPS"
-
-## Contact Emails
-- General / discovery calls: hello@nullandvoid.ca
-- RFP submissions: rfp@nullandvoid.ca
-- All other contact defaults to hello@nullandvoid.ca
+## Edit content
+Every page is plain HTML. Change text directly in GitHub (pencil icon) and commit.

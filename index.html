@@ -1,385 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Null&Void Analytics Inc. — BC-based analytics consulting for healthcare, justice, First Nations, transit and government.">
-<title>BC Data Intelligence | Null&amp;Void Analytics Inc.</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-:root{
-  --navy:#0c1220;--navy2:#101929;--navy3:#141f32;
-  --card:#18243a;--card2:#1d2c45;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
-  --blue:#4f8ef7;--blue-light:#7aaefb;--blue-glow:rgba(79,142,247,0.14);
-  --cyan:#22d3ee;--emerald:#10b981;--amber:#f59e0b;--red:#f87171;--purple:#a78bfa;
-  --text:#e8edf8;--text2:#8fa3c8;--text3:#4a607f;
-  --mono:'JetBrains Mono',monospace;
-  --display:'Outfit',sans-serif;
-  --body:'DM Sans',sans-serif;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--navy);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.75;overflow-x:hidden;}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,142,247,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
-
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;display:flex;align-items:center;padding:0 52px;justify-content:space-between;background:rgba(12,18,32,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
-.logo-icon{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;flex-shrink:0;}
-.logo-name{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text);line-height:1;}
-.logo-name span{color:var(--blue-light);}
-.logo-sub{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
-nav ul{list-style:none;display:flex;align-items:center;gap:32px;}
-nav ul a{color:var(--text2);text-decoration:none;font-size:14px;font-weight:400;transition:color 0.2s;}
-nav ul a:hover{color:var(--text);}
-.nav-dropdown{position:relative;}
-.nav-dropdown > a::after{content:' ▾';font-size:10px;}
-.nav-dropdown-menu{display:none;position:absolute;top:100%;left:0;background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:8px;min-width:220px;margin-top:8px;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
-.nav-dropdown:hover .nav-dropdown-menu{display:flex;flex-direction:column;gap:2px;}
-.nav-dropdown-menu a{display:block;padding:9px 14px;color:var(--text2);text-decoration:none;font-size:13px;border-radius:8px;transition:all 0.15s;white-space:nowrap;}
-.nav-dropdown-menu a:hover{background:var(--blue-glow);color:var(--blue-light);}
-.nav-pill{background:var(--blue)!important;color:#fff!important;padding:9px 22px;border-radius:100px;font-weight:600!important;font-size:13px!important;transition:all 0.2s!important;letter-spacing:0.2px;}
-.nav-pill:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(79,142,247,0.4)!important;}
-
-/* FOOTER */
-footer{background:var(--navy);border-top:1px solid var(--border);padding:56px 52px 36px;position:relative;z-index:1;}
-.footer-inner{max-width:1240px;margin:0 auto;}
-.footer-grid{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:52px;margin-bottom:44px;}
-.footer-logo-name{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text);}
-.footer-logo-name span{color:var(--blue-light);}
-.footer-brand p{color:var(--text3);font-size:13px;line-height:1.7;font-weight:300;margin-top:14px;max-width:240px;}
-.footer-col h5{font-family:var(--mono);font-size:9px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:16px;}
-.footer-col ul{list-style:none;}
-.footer-col ul li{margin-bottom:9px;}
-.footer-col ul li a{color:var(--text2);text-decoration:none;font-size:13px;font-weight:300;transition:color 0.2s;}
-.footer-col ul li a:hover{color:var(--text);}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);font-size:12px;color:var(--text3);font-weight:300;}
-.footer-bottom span{font-family:var(--mono);font-size:10px;letter-spacing:0.5px;}
-
-/* COMMON COMPONENTS */
-.section-wrap{max-width:1240px;margin:0 auto;padding:88px 52px;}
-.page-hero{padding:140px 52px 72px;max-width:1240px;margin:0 auto;position:relative;z-index:1;}
-.ph-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--blue-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;}
-.ph-kicker::before{content:'';width:20px;height:1px;background:var(--blue);}
-h1{font-family:var(--display);font-size:clamp(38px,5vw,64px);font-weight:800;line-height:1.05;letter-spacing:-1.5px;margin-bottom:22px;color:var(--text);}
-h1 em{font-style:normal;color:var(--blue-light);}
-h2{font-family:var(--display);font-size:clamp(28px,3.5vw,44px);font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--text);}
-h3{font-family:var(--display);font-size:20px;font-weight:700;letter-spacing:-0.3px;color:var(--text);}
-h4{font-family:var(--display);font-size:15px;font-weight:700;color:var(--text);}
-p{color:var(--text2);line-height:1.75;font-weight:300;}
-.lead{font-size:18px;color:var(--text2);line-height:1.7;font-weight:300;max-width:620px;}
-.sec-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--blue-light);letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;}
-.sec-kicker::before{content:'';width:20px;height:1px;background:var(--blue);}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:32px;transition:all 0.25s;}
-.card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,0.25);}
-.card h3{margin-bottom:12px;}
-.card p{font-size:14px;margin-bottom:0;}
-.card-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-.card-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
-.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;}
-.tag{font-family:var(--mono);font-size:10px;padding:4px 11px;border-radius:7px;border:1px solid var(--border2);color:var(--text3);}
-.tag.blue{border-color:rgba(79,142,247,0.3);color:var(--blue-light);background:rgba(79,142,247,0.06);}
-.tag.cyan{border-color:rgba(34,211,238,0.3);color:var(--cyan);background:rgba(34,211,238,0.06);}
-.tag.green{border-color:rgba(16,185,129,0.3);color:var(--emerald);background:rgba(16,185,129,0.06);}
-.tag.amber{border-color:rgba(245,158,11,0.3);color:var(--amber);background:rgba(245,158,11,0.06);}
-.btn-pri{background:var(--blue);color:#fff;padding:14px 30px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;transition:all 0.22s;font-family:var(--display);border:none;cursor:pointer;}
-.btn-pri:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(79,142,247,0.38);}
-.btn-sec{background:var(--card);color:var(--text);padding:14px 30px;border-radius:10px;font-weight:400;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--border2);transition:all 0.22s;font-family:var(--display);}
-.btn-sec:hover{background:var(--card2);border-color:rgba(255,255,255,0.2);transform:translateY(-2px);}
-.callout{border-radius:14px;padding:22px;margin:24px 0;display:flex;gap:14px;align-items:flex-start;}
-.callout.blue{background:var(--blue-glow);border:1px solid rgba(79,142,247,0.2);}
-.callout.green{background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);}
-.callout.amber{background:rgba(245,158,11,0.07);border:1px solid rgba(245,158,11,0.2);}
-.callout-icon{font-size:20px;flex-shrink:0;}
-.callout h4{font-size:13px;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
-.callout.blue h4{color:var(--blue-light);}
-.callout.green h4{color:var(--emerald);}
-.callout.amber h4{color:var(--amber);}
-.callout p{font-size:14px;margin-bottom:0;}
-.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:40px 0;}
-.stat-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;}
-.stat-num{font-family:var(--display);font-size:36px;font-weight:800;letter-spacing:-1px;color:var(--blue-light);line-height:1;margin-bottom:8px;}
-.stat-label{font-size:13px;color:var(--text3);}
-.divider{height:1px;background:var(--border);margin:56px 0;}
-.cta-band{background:var(--card);border-top:1px solid var(--border);padding:72px 52px;text-align:center;position:relative;z-index:1;}
-.cta-band h2{margin-bottom:16px;}
-.cta-band p{max-width:520px;margin:0 auto 36px;font-size:16px;}
-.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
-.reveal.in{opacity:1;transform:none;}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
-.process-steps{display:flex;flex-direction:column;gap:0;border-left:2px solid var(--border);padding-left:0;margin:32px 0;}
-.step{display:flex;gap:24px;padding:0 0 32px 32px;position:relative;}
-.step:last-child{padding-bottom:0;}
-.step::before{content:'';position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--navy);}
-.step-num{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;display:block;}
-.step h4{margin-bottom:8px;}
-.step p{font-size:14px;}
-@media(max-width:1024px){.footer-grid{grid-template-columns:1fr 1fr;gap:36px;}.card-grid-3{grid-template-columns:repeat(2,1fr);}.stat-grid{grid-template-columns:repeat(2,1fr);}.two-col{grid-template-columns:1fr;gap:40px;}}
-@media(max-width:768px){nav{padding:0 20px;}nav ul{display:none;}.page-hero,.section-wrap{padding-left:20px;padding-right:20px;}.card-grid-3,.card-grid-2{grid-template-columns:1fr;}footer{padding:40px 20px 24px;}.footer-grid{grid-template-columns:1fr;gap:28px;}.cta-band{padding:52px 20px;}}
-
-
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px;padding:130px 52px 80px;max-width:1240px;margin:0 auto;position:relative;z-index:1;}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);border-radius:100px;padding:6px 16px 6px 8px;margin-bottom:28px;}
-.eyebrow-dot{width:22px;height:22px;border-radius:50%;background:var(--blue);display:grid;place-items:center;}
-.eyebrow span{font-family:var(--mono);font-size:11px;color:var(--blue-light);letter-spacing:0.8px;}
-.hero-desc{font-size:18px;color:var(--text2);line-height:1.65;max-width:520px;margin-bottom:44px;font-weight:300;}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
-.dash-card{background:var(--card);border:1px solid var(--border2);border-radius:20px;padding:28px;box-shadow:0 40px 80px rgba(0,0,0,0.5),0 0 80px rgba(79,142,247,0.06);position:relative;overflow:hidden;}
-.dash-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--blue),transparent);opacity:0.5;}
-.dash-title{font-family:var(--display);font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.8px;}
-.dash-badge{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:var(--emerald);font-family:var(--mono);font-size:10px;padding:4px 10px;border-radius:100px;display:flex;align-items:center;gap:5px;}
-.live-dot{width:5px;height:5px;border-radius:50%;background:var(--emerald);animation:pulse 2s ease-in-out infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
-.kpi-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0;}
-.kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:12px;}
-.kpi-val{font-family:var(--display);font-size:20px;font-weight:800;line-height:1;margin-bottom:4px;}
-.kpi-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;}
-.kpi-delta{font-family:var(--mono);font-size:10px;margin-top:3px;}
-.chart-bars{display:flex;align-items:flex-end;gap:4px;height:72px;margin:14px 0 6px;}
-.bar{flex:1;border-radius:4px 4px 0 0;min-height:6px;}
-.bar-labels{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--text3);}
-.sector-rows{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
-.sector-row{display:flex;align-items:center;gap:12px;}
-.sector-name{font-family:var(--mono);font-size:10px;color:var(--text3);width:90px;flex-shrink:0;}
-.sector-bar-bg{flex:1;height:5px;background:var(--navy3);border-radius:100px;overflow:hidden;}
-.sector-bar-fill{height:100%;border-radius:100px;}
-.sector-pct{font-family:var(--mono);font-size:10px;color:var(--text2);width:32px;text-align:right;}
-.trust-strip{padding:28px 52px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--navy2);display:flex;align-items:center;gap:52px;flex-wrap:wrap;position:relative;z-index:1;}
-.trust-label{font-family:var(--mono);font-size:9px;color:var(--text3);letter-spacing:2px;text-transform:uppercase;white-space:nowrap;flex-shrink:0;}
-.trust-items{display:flex;align-items:center;gap:40px;flex-wrap:wrap;}
-.trust-item{font-family:var(--display);font-size:14px;font-weight:600;color:var(--text3);}
-.trust-sep{color:var(--text3);opacity:0.3;}
-.services-bg{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-.sector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px;}
-.sector-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:all 0.25s;text-decoration:none;display:block;}
-.sector-card:hover{border-color:rgba(79,142,247,0.35);transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,0.25);}
-.sector-icon{font-size:28px;margin-bottom:16px;display:block;}
-.sector-card h3{font-size:16px;margin-bottom:10px;}
-.sector-card p{font-size:13px;line-height:1.65;margin-bottom:14px;}
-.services-header{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;}
-.process-bg{background:var(--navy);}
-.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;}
-.process-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;}
-.process-card:hover{border-color:var(--border2);}
-.proc-num{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:2px;margin-bottom:16px;display:block;}
-.proc-icon{font-size:24px;margin-bottom:14px;display:block;}
-.process-card h4{margin-bottom:10px;}
-.process-card p{font-size:13px;}
-.bid-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:48px;}
-.bid-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;transition:all 0.22s;}
-.bid-card:hover{border-color:rgba(79,142,247,0.3);transform:translateY(-3px);}
-.bid-tag{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--blue-light);margin-bottom:12px;display:block;}
-.bid-card h4{font-family:var(--display);font-size:17px;font-weight:700;margin-bottom:10px;}
-.bid-card p{font-size:13px;line-height:1.7;margin-bottom:16px;}
-.bid-link{font-family:var(--mono);font-size:11px;color:var(--blue-light);text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
-.cta-inner{max-width:1240px;margin:0 auto;padding:88px 52px;display:grid;grid-template-columns:1fr auto;gap:60px;align-items:center;}
-.contact-info{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:1px;text-align:right;line-height:1.9;}
-.gov-bg{background:var(--navy2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-@media(max-width:1024px){.hero{grid-template-columns:1fr;padding:110px 24px 60px;}.hero-right{display:none;}.cta-inner{grid-template-columns:1fr;}.contact-info{text-align:left;}.sector-grid{grid-template-columns:repeat(2,1fr);}.process-grid{grid-template-columns:repeat(2,1fr);}.bid-grid{grid-template-columns:1fr;}.services-header{grid-template-columns:1fr;gap:24px;}}
-@media(max-width:768px){.trust-strip{padding:20px;gap:20px;}.sector-grid{grid-template-columns:1fr;}.process-grid{grid-template-columns:1fr;}}
-
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Null&amp;Void Analytics | Data and Microsoft 365 consulting in BC</title>
+<meta name="description" content="Power BI reporting, data platforms and Microsoft 365 for BC public-sector teams, First Nations, non-profits and growing businesses. Based in Langley, BC.">
+<link rel="canonical" href="https://www.nullandvoid.ca/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Null&amp;Void Analytics | Data and Microsoft 365 consulting in BC">
+<meta property="og:description" content="Power BI reporting, data platforms and Microsoft 365 for BC public-sector teams, First Nations, non-profits and growing businesses. Based in Langley, BC.">
+<meta property="og:url" content="https://www.nullandvoid.ca/">
+<meta property="og:image" content="https://www.nullandvoid.ca/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1F2A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Null&Void Analytics Inc.", "url": "https://www.nullandvoid.ca", "email": "hello@nullandvoid.ca", "logo": "https://www.nullandvoid.ca/assets/favicon.svg", "description": "Data, reporting and Microsoft 365 consulting for BC public-sector teams, First Nations, non-profits and growing businesses.", "address": {"@type": "PostalAddress", "addressLocality": "Langley", "addressRegion": "BC", "addressCountry": "CA"}, "areaServed": {"@type": "AdministrativeArea", "name": "British Columbia"}, "foundingDate": "2026-09-04", "knowsAbout": ["Power BI", "Microsoft Fabric", "Azure data platforms", "Microsoft 365", "SharePoint", "Power Platform", "OCAP", "FOIPPA"]}</script>
 </head>
 <body>
-<nav>
-  <a href="index.html" class="logo">
-    <div class="logo-icon"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="5" height="5" rx="1.5" fill="rgba(255,255,255,0.85)"/><rect x="9" y="2" width="5" height="5" rx="1.5" fill="rgba(255,255,255,0.45)"/><rect x="2" y="9" width="5" height="5" rx="1.5" fill="rgba(255,255,255,0.45)"/><rect x="9" y="9" width="5" height="5" rx="1.5" fill="rgba(255,255,255,0.85)"/></svg></div>
-    <div><div class="logo-name">Null<span>&amp;Void</span></div><div class="logo-sub">Analytics Inc.</div></div>
-  </a>
-  <ul>
-    <li class="nav-dropdown"><a href="index.html#services">Services</a>
-      <div class="nav-dropdown-menu">
-        <a href="healthcare.html">🏥 Healthcare Analytics</a>
-        <a href="justice.html">⚖️ Justice &amp; Safety</a>
-        <a href="first-nations.html">🦅 First Nations</a>
-        <a href="transit.html">🚇 Transit Analytics</a>
-        <a href="power-platform.html">⚡ Power Platform</a>
-      </div>
-    </li>
-    <li class="nav-dropdown"><a href="about.html">Company</a>
-      <div class="nav-dropdown-menu">
-        <a href="about.html">About Us</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="blog.html">Blog</a>
-        <a href="data-governance.html">Data Governance</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-      </div>
-    </li>
-    <li><a href="index.html#government">Gov Bids</a></li>
-    <li><a href="mailto:hello@nullandvoid.ca" class="nav-pill">Start a project</a></li>
-  </ul>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head"><div class="wrap head-row">
+<a class="brand" href="index.html" aria-label="Null&amp;Void Analytics home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#E7EFEF" stroke-width="3"/><path d="M6 26 26 6" stroke="#FF6B4A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Null&amp;Void <small>Analytics</small></span></a>
+<nav class="nav" aria-label="Main"><a href="services.html">Services</a><a href="sectors.html">Sectors</a><a href="work.html">Work</a><a href="insights.html">Insights</a><a href="about.html">About</a><a href="government.html">Public sector</a><a class="btn btn-signal" href="contact.html">Book a call</a></nav>
+<details class="menu"><summary aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+<div class="menu-panel"><a href="services.html">Services</a><a href="sectors.html">Sectors</a><a href="work.html">Work</a><a href="insights.html">Insights</a><a href="about.html">About</a><a href="government.html">Public sector</a><a class="btn btn-signal" href="contact.html">Book a call</a></div></details>
+</div></header>
+<main id="main">
+<section class="void hero"><div class="wrap">
+<h1>Data you can act on, built in British Columbia.</h1>
+<p class="lede">Null&amp;Void builds Power BI reporting, data platforms and Microsoft 365 workspaces for public-sector teams, First Nations, non-profits and growing businesses. The person you meet is the person who does the work.</p>
+<div class="hero-actions"><a class="btn btn-signal" href="contact.html">Book a 30-minute call</a><a class="btn btn-line" href="services.html">See what we do</a></div>
+</div>
+<div class="ridge"><svg viewBox="0 0 1440 380" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Layered ridgeline chart of mountain peaks, with scattered data readings resolving into one highlighted line"><defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6B4A" stop-opacity=".22"/><stop offset=".6" stop-color="#FF6B4A" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="1440" y1="60" y2="60" stroke="#1E3C48" stroke-width="1" stroke-dasharray="2 6"/><line x1="0" x2="1440" y1="120" y2="120" stroke="#1E3C48" stroke-width="1" stroke-dasharray="2 6"/><line x1="0" x2="1440" y1="180" y2="180" stroke="#1E3C48" stroke-width="1" stroke-dasharray="2 6"/><line x1="0" x2="1440" y1="240" y2="240" stroke="#1E3C48" stroke-width="1" stroke-dasharray="2 6"/><line x1="0" x2="1440" y1="300" y2="300" stroke="#1E3C48" stroke-width="1" stroke-dasharray="2 6"/><line x1="0" x2="1440" y1="360" y2="360" stroke="#1E3C48" stroke-width="1" stroke-dasharray="2 6"/><path d="M0,109.2 L12,105.0 L24,102.4 L36,101.2 L48,101.3 L60,102.5 L72,104.5 L84,106.8 L96,109.1 L108,111.2 L120,112.7 L132,113.7 L144,113.9 L156,113.5 L168,112.7 L180,111.6 L192,110.7 L204,110.0 L216,110.1 L228,110.9 L240,112.7 L252,115.5 L264,119.2 L276,123.5 L288,128.3 L300,133.1 L312,137.6 L324,141.5 L336,144.4 L348,146.0 L360,146.3 L372,145.2 L384,142.9 L396,139.4 L408,135.3 L420,130.7 L432,126.2 L444,122.2 L456,118.9 L468,116.7 L480,115.7 L492,115.9 L504,117.4 L516,120.0 L528,123.4 L540,127.2 L552,131.3 L564,135.2 L576,138.7 L588,141.6 L600,143.8 L612,145.4 L624,146.4 L636,147.0 L648,147.5 L660,148.3 L672,149.5 L684,151.4 L696,154.2 L708,157.9 L720,162.6 L732,168.1 L744,174.0 L756,180.1 L768,186.0 L780,191.2 L792,195.4 L804,198.3 L816,199.5 L828,199.0 L840,196.7 L852,192.9 L864,187.6 L876,181.4 L888,174.5 L900,167.5 L912,160.7 L924,154.6 L936,149.3 L948,145.2 L960,142.2 L972,140.4 L984,139.5 L996,139.3 L1008,139.5 L1020,139.9 L1032,140.1 L1044,139.9 L1056,139.2 L1068,137.8 L1080,135.8 L1092,133.4 L1104,130.7 L1116,128.2 L1128,126.0 L1140,124.5 L1152,123.9 L1164,124.5 L1176,126.2 L1188,129.1 L1200,133.0 L1212,137.7 L1224,142.8 L1236,148.0 L1248,152.8 L1260,157.0 L1272,160.1 L1284,161.9 L1296,162.3 L1308,161.3 L1320,159.0 L1332,155.7 L1344,151.5 L1356,146.9 L1368,142.2 L1380,137.7 L1392,133.7 L1404,130.4 L1416,127.9 L1428,126.1 L1440,125.1 L1440,380 L0,380 Z" fill="#12303D"/><path d="M0,187.2 L12,187.2 L24,186.7 L36,185.9 L48,185.3 L60,185.1 L72,185.7 L84,187.2 L96,189.6 L108,192.8 L120,196.7 L132,200.9 L144,205.1 L156,208.8 L168,211.7 L180,213.5 L192,213.9 L204,212.9 L216,210.5 L228,206.9 L240,202.5 L252,197.6 L264,192.7 L276,188.3 L288,184.8 L300,182.7 L312,182.3 L324,183.6 L336,186.7 L348,191.5 L360,197.5 L372,204.6 L384,212.2 L396,219.8 L408,227.1 L420,233.7 L432,239.3 L444,243.8 L456,247.3 L468,249.7 L480,251.5 L492,252.8 L504,254.0 L516,255.4 L528,257.4 L540,260.2 L552,263.8 L564,268.1 L576,273.1 L588,278.3 L600,283.6 L612,288.3 L624,292.0 L636,294.4 L648,295.1 L660,293.8 L672,290.4 L684,285.0 L696,277.7 L708,268.9 L720,258.9 L732,248.3 L744,237.5 L756,226.9 L768,217.0 L780,207.9 L792,200.0 L804,193.1 L816,187.3 L828,182.2 L840,177.6 L852,173.3 L864,168.8 L876,164.0 L888,158.7 L900,152.8 L912,146.4 L924,139.6 L936,132.9 L948,126.6 L960,121.1 L972,116.8 L984,114.1 L996,113.3 L1008,114.6 L1020,118.0 L1032,123.3 L1044,130.2 L1056,138.4 L1068,147.2 L1080,156.2 L1092,164.7 L1104,172.2 L1116,178.2 L1128,182.4 L1140,184.7 L1152,185.1 L1164,183.7 L1176,180.8 L1188,176.7 L1200,172.1 L1212,167.3 L1224,162.8 L1236,158.9 L1248,156.1 L1260,154.2 L1272,153.5 L1284,153.8 L1296,154.8 L1308,156.2 L1320,157.8 L1332,159.1 L1344,160.0 L1356,160.2 L1368,159.6 L1380,158.3 L1392,156.5 L1404,154.4 L1416,152.4 L1428,150.9 L1440,150.3 L1440,380 L0,380 Z" fill="#163846"/><path d="M0,270.0 L12,273.2 L24,275.8 L36,277.4 L48,277.7 L60,276.9 L72,274.9 L84,271.9 L96,268.3 L108,264.7 L120,261.4 L132,258.9 L144,257.8 L156,258.4 L168,260.9 L180,265.3 L192,271.7 L204,279.6 L216,288.7 L228,298.6 L240,308.6 L252,318.3 L264,327.0 L276,334.4 L288,340.3 L300,344.4 L312,346.9 L324,347.8 L336,347.5 L348,346.4 L360,344.8 L372,343.2 L384,341.9 L396,341.3 L408,341.3 L420,342.0 L432,343.3 L444,344.8 L456,346.2 L468,347.2 L480,347.2 L492,345.8 L504,342.9 L516,338.2 L528,331.8 L540,323.7 L552,314.2 L564,303.8 L576,293.0 L588,282.3 L600,272.3 L612,263.4 L624,256.1 L636,250.5 L648,246.8 L660,244.7 L672,244.2 L684,244.7 L696,245.9 L708,247.0 L720,247.8 L732,247.5 L744,245.9 L756,242.8 L768,238.0 L780,231.6 L792,223.8 L804,215.0 L816,205.6 L828,196.1 L840,186.8 L852,178.3 L864,170.8 L876,164.6 L888,159.6 L900,155.9 L912,153.1 L924,151.2 L936,149.6 L948,148.1 L960,146.3 L972,144.1 L984,141.3 L996,137.9 L1008,134.1 L1020,130.0 L1032,126.0 L1044,122.5 L1056,120.0 L1068,118.8 L1080,119.2 L1092,121.6 L1104,125.8 L1116,132.0 L1128,139.9 L1140,149.1 L1152,159.3 L1164,169.9 L1176,180.4 L1188,190.4 L1200,199.5 L1212,207.4 L1224,214.0 L1236,219.3 L1248,223.6 L1260,227.1 L1272,230.1 L1284,233.3 L1296,236.9 L1308,241.3 L1320,246.9 L1332,253.8 L1344,262.0 L1356,271.4 L1368,281.6 L1380,292.3 L1392,302.8 L1404,312.8 L1416,321.6 L1428,328.9 L1440,334.2 L1440,380 L0,380 Z" fill="#0E2733"/><path d="M0,270.0 L12,273.2 L24,275.8 L36,277.4 L48,277.7 L60,276.9 L72,274.9 L84,271.9 L96,268.3 L108,264.7 L120,261.4 L132,258.9 L144,257.8 L156,258.4 L168,260.9 L180,265.3 L192,271.7 L204,279.6 L216,288.7 L228,298.6 L240,308.6 L252,318.3 L264,327.0 L276,334.4 L288,340.3 L300,344.4 L312,346.9 L324,347.8 L336,347.5 L348,346.4 L360,344.8 L372,343.2 L384,341.9 L396,341.3 L408,341.3 L420,342.0 L432,343.3 L444,344.8 L456,346.2 L468,347.2 L480,347.2 L492,345.8 L504,342.9 L516,338.2 L528,331.8 L540,323.7 L552,314.2 L564,303.8 L576,293.0 L588,282.3 L600,272.3 L612,263.4 L624,256.1 L636,250.5 L648,246.8 L660,244.7 L672,244.2 L684,244.7 L696,245.9 L708,247.0 L720,247.8 L732,247.5 L744,245.9 L756,242.8 L768,238.0 L780,231.6 L792,223.8 L804,215.0 L816,205.6 L828,196.1 L840,186.8 L852,178.3 L864,170.8 L876,164.6 L888,159.6 L900,155.9 L912,153.1 L924,151.2 L936,149.6 L948,148.1 L960,146.3 L972,144.1 L984,141.3 L996,137.9 L1008,134.1 L1020,130.0 L1032,126.0 L1044,122.5 L1056,120.0 L1068,118.8 L1080,119.2 L1092,121.6 L1104,125.8 L1116,132.0 L1128,139.9 L1140,149.1 L1152,159.3 L1164,169.9 L1176,180.4 L1188,190.4 L1200,199.5 L1212,207.4 L1224,214.0 L1236,219.3 L1248,223.6 L1260,227.1 L1272,230.1 L1284,233.3 L1296,236.9 L1308,241.3 L1320,246.9 L1332,253.8 L1344,262.0 L1356,271.4 L1368,281.6 L1380,292.3 L1392,302.8 L1404,312.8 L1416,321.6 L1428,328.9 L1440,334.2 L1440,380 L0,380 Z" fill="url(#fade)"/><path class="trace" d="M0,270.0 L12,273.2 L24,275.8 L36,277.4 L48,277.7 L60,276.9 L72,274.9 L84,271.9 L96,268.3 L108,264.7 L120,261.4 L132,258.9 L144,257.8 L156,258.4 L168,260.9 L180,265.3 L192,271.7 L204,279.6 L216,288.7 L228,298.6 L240,308.6 L252,318.3 L264,327.0 L276,334.4 L288,340.3 L300,344.4 L312,346.9 L324,347.8 L336,347.5 L348,346.4 L360,344.8 L372,343.2 L384,341.9 L396,341.3 L408,341.3 L420,342.0 L432,343.3 L444,344.8 L456,346.2 L468,347.2 L480,347.2 L492,345.8 L504,342.9 L516,338.2 L528,331.8 L540,323.7 L552,314.2 L564,303.8 L576,293.0 L588,282.3 L600,272.3 L612,263.4 L624,256.1 L636,250.5 L648,246.8 L660,244.7 L672,244.2 L684,244.7 L696,245.9 L708,247.0 L720,247.8 L732,247.5 L744,245.9 L756,242.8 L768,238.0 L780,231.6 L792,223.8 L804,215.0 L816,205.6 L828,196.1 L840,186.8 L852,178.3 L864,170.8 L876,164.6 L888,159.6 L900,155.9 L912,153.1 L924,151.2 L936,149.6 L948,148.1 L960,146.3 L972,144.1 L984,141.3 L996,137.9 L1008,134.1 L1020,130.0 L1032,126.0 L1044,122.5 L1056,120.0 L1068,118.8 L1080,119.2 L1092,121.6 L1104,125.8 L1116,132.0 L1128,139.9 L1140,149.1 L1152,159.3 L1164,169.9 L1176,180.4 L1188,190.4 L1200,199.5 L1212,207.4 L1224,214.0 L1236,219.3 L1248,223.6 L1260,227.1 L1272,230.1 L1284,233.3 L1296,236.9 L1308,241.3 L1320,246.9 L1332,253.8 L1344,262.0 L1356,271.4 L1368,281.6 L1380,292.3 L1392,302.8 L1404,312.8 L1416,321.6 L1428,328.9 L1440,334.2" fill="none" stroke="#FF6B4A" stroke-width="2.6" stroke-linejoin="round"/><circle class="dot" style="--o:0.85;animation-delay:0.51s" cx="247" cy="308" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.85;animation-delay:0.71s" cx="412" cy="341" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.78s" cx="464" cy="343" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.91s" cx="1367" cy="309" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.89s" cx="1352" cy="248" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.34s" cx="111" cy="223" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.94s" cx="592" cy="280" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.42s" cx="974" cy="22" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.81s" cx="486" cy="351" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.02s" cx="655" cy="289" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.67s" cx="374" cy="366" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.64s" cx="1150" cy="134" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.57s" cx="296" cy="341" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.85s" cx="1318" cy="184" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.41s" cx="169" cy="270" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.85s" cx="523" cy="313" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.79s" cx="1272" cy="233" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.23s" cx="820" cy="197" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.91s" cx="564" cy="234" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.64s" cx="354" cy="342" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:1.66s" cx="1169" cy="166" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.11s" cx="731" cy="227" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.46s" cx="1007" cy="117" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.13s" cx="745" cy="220" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.60s" cx="321" cy="315" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.77s" cx="452" cy="324" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.78s" cx="1263" cy="232" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.29s" cx="873" cy="177" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.96s" cx="611" cy="289" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.42s" cx="178" cy="264" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:1.81s" cx="1286" cy="236" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.22s" cx="819" cy="210" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.96s" cx="606" cy="222" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.20s" cx="802" cy="260" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.75s" cx="440" cy="338" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.61s" cx="328" cy="351" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.84s" cx="513" cy="333" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.23s" cx="20" cy="285" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.77s" cx="457" cy="352" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.37s" cx="138" cy="245" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.43s" cx="183" cy="246" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.54s" cx="274" cy="327" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:0.87s" cx="536" cy="312" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.54s" cx="1076" cy="107" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.41s" cx="170" cy="266" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:0.58s" cx="307" cy="354" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.58s" cx="1100" cy="171" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.69s" cx="1189" cy="189" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:0.22s" cx="18" cy="265" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.15s" cx="758" cy="251" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.17s" cx="777" cy="258" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.47s" cx="220" cy="284" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.66s" cx="372" cy="320" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.56s" cx="1090" cy="116" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.58s" cx="303" cy="365" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.08s" cx="707" cy="242" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.34s" cx="109" cy="233" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.39s" cx="155" cy="329" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.85s" cx="1323" cy="151" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.75s" cx="437" cy="348" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.26s" cx="51" cy="285" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.69s" cx="392" cy="319" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.16s" cx="768" cy="249" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.24s" cx="831" cy="304" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.23s" cx="825" cy="208" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.70s" cx="396" cy="263" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.40s" cx="158" cy="259" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.85;animation-delay:1.80s" cx="1283" cy="232" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:1.77s" cx="1253" cy="221" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.22s" cx="13" cy="290" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.13s" cx="745" cy="256" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.27s" cx="54" cy="295" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.26s" cx="50" cy="285" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.43s" cx="986" cy="180" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.45s" cx="1000" cy="153" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.34s" cx="116" cy="256" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.23s" cx="21" cy="277" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.77s" cx="458" cy="338" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.78s" cx="1261" cy="236" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.85;animation-delay:0.74s" cx="434" cy="348" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:1.25s" cx="843" cy="203" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.96s" cx="1406" cy="313" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.85;animation-delay:1.64s" cx="1151" cy="156" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:1.18s" cx="784" cy="228" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.09s" cx="713" cy="255" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.84s" cx="509" cy="318" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.25s" cx="841" cy="258" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.74s" cx="431" cy="300" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.86s" cx="1331" cy="339" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.87s" cx="1334" cy="181" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.39s" cx="949" cy="141" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.96s" cx="1406" cy="294" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.87s" cx="537" cy="333" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.19s" cx="791" cy="238" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.35s" cx="917" cy="149" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.85;animation-delay:1.99s" cx="1433" cy="333" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.99s" cx="628" cy="186" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.12s" cx="732" cy="228" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.65s" cx="1157" cy="179" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.22s" cx="814" cy="205" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.82s" cx="1292" cy="211" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.51s" cx="1045" cy="131" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.85;animation-delay:0.29s" cx="75" cy="273" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.54s" cx="1075" cy="145" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.69s" cx="1188" cy="233" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.71s" cx="1212" cy="241" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.87s" cx="533" cy="322" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:0.95s" cx="597" cy="275" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.74s" cx="1230" cy="207" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:1.57s" cx="1098" cy="108" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.54s" cx="1069" cy="83" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.03s" cx="668" cy="239" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.51s" cx="245" cy="275" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.76s" cx="1247" cy="209" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:0.36s" cx="128" cy="250" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.31s" cx="889" cy="37" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.62s" cx="1133" cy="149" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.56s" cx="285" cy="344" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.54s" cx="1071" cy="78" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.50s" cx="1043" cy="138" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.85s" cx="1319" cy="328" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.46s" cx="205" cy="290" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.72s" cx="415" cy="346" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.85;animation-delay:1.24s" cx="832" cy="188" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:1.90s" cx="1360" cy="270" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.36s" cx="131" cy="310" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.93s" cx="582" cy="301" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.30s" cx="78" cy="249" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.64s" cx="354" cy="355" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.23s" cx="27" cy="273" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:0.26s" cx="51" cy="268" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.78s" cx="1266" cy="227" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:1.92s" cx="1377" cy="273" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.46s" cx="1005" cy="140" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.55;animation-delay:1.36s" cx="925" cy="147" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.87s" cx="1338" cy="194" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.76s" cx="445" cy="343" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.55;animation-delay:0.84s" cx="514" cy="329" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.85s" cx="1322" cy="314" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.69s" cx="1192" cy="183" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:0.78s" cx="465" cy="363" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:1.94s" cx="1388" cy="296" r="2.6" fill="#FFB4A3"/><circle class="dot" style="--o:0.32;animation-delay:0.40s" cx="160" cy="269" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.32;animation-delay:1.00s" cx="639" cy="265" r="2" fill="#9FC4CA"/><circle class="dot" style="--o:0.85;animation-delay:0.78s" cx="465" cy="348" r="2.6" fill="#FFB4A3"/></svg></div>
+<div class="wrap"><div class="facts">
+<div><b>Langley, BC</b><span>On-site across the Lower Mainland, remote anywhere in BC</span></div>
+<div><b>Federal corporation</b><span>Registered in British Columbia</span></div>
+<div><b>BC Bid, CanadaBuys, MERX</b><span>Registered on all three procurement portals</span></div>
+<div><b>23 years</b><span>Enterprise IT, 10+ on the Microsoft data stack</span></div>
+</div>
+<div class="clients"><span>Working with</span><ul><li>TransLink</li><li>BC Corrections</li><li>Stó:lō Health Services</li><li>BC First Nations Justice Council</li><li>Interior Health</li><li>Provincial Health Services</li></ul></div>
+</div></section>
 
-<!-- HERO -->
-<div style="position:relative;z-index:1;">
-<div class="hero">
-  <div>
-    <div class="eyebrow">
-      <div class="eyebrow-dot"><svg viewBox="0 0 10 10" fill="none" width="10" height="10"><circle cx="5" cy="5" r="3" fill="white" opacity="0.9"/></svg></div>
-      <span>BC-Based Analytics Consulting</span>
-    </div>
-    <h1>Turning BC's data<br>into <em>decisions</em><br>that matter</h1>
-    <p class="hero-desc">Advanced analytics, Power BI, and AI-driven intelligence for healthcare, justice, First Nations, transit, and government across British Columbia.</p>
-    <div class="hero-cta">
-      <a href="mailto:hello@nullandvoid.ca" class="btn-pri">Start a project <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7h8M7 3l4 4-4 4" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg></a>
-      <a href="portfolio.html" class="btn-sec">View our work</a>
-    </div>
-  </div>
-  <div class="hero-right">
-    <div class="dash-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <div><div class="dash-title">Health Authority Overview</div><div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:3px;">Q1 2026 · BC Analytics</div></div>
-        <div class="dash-badge"><span class="live-dot"></span>Live</div>
-      </div>
-      <div class="bar-labels" style="margin-bottom:6px;"><span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span></div>
-      <div class="chart-bars">
-        <div class="bar" style="height:45%;background:rgba(79,142,247,0.45);"></div>
-        <div class="bar" style="height:68%;background:rgba(79,142,247,0.45);"></div>
-        <div class="bar" style="height:52%;background:rgba(79,142,247,0.45);"></div>
-        <div class="bar" style="height:81%;background:var(--cyan);opacity:0.7;"></div>
-        <div class="bar" style="height:73%;background:var(--cyan);opacity:0.7;"></div>
-        <div class="bar" style="height:92%;background:var(--cyan);opacity:0.85;"></div>
-        <div class="bar" style="height:88%;background:var(--cyan);opacity:0.85;"></div>
-      </div>
-      <div class="kpi-strip">
-        <div class="kpi"><div class="kpi-val" style="color:var(--emerald);">94.2%</div><div class="kpi-label">Accuracy</div><div class="kpi-delta" style="color:var(--emerald);">↑ 6.1%</div></div>
-        <div class="kpi"><div class="kpi-val" style="color:var(--blue-light);">18 min</div><div class="kpi-label">Avg Wait</div><div class="kpi-delta" style="color:var(--emerald);">↓ 22%</div></div>
-        <div class="kpi"><div class="kpi-val" style="color:var(--amber);">4.2k</div><div class="kpi-label">Daily Users</div><div class="kpi-delta" style="color:var(--emerald);">↑ 31%</div></div>
-      </div>
-      <div class="sector-rows">
-        <div class="sector-row"><span class="sector-name">Healthcare</span><div class="sector-bar-bg"><div class="sector-bar-fill" style="width:82%;background:linear-gradient(90deg,var(--blue),var(--cyan));"></div></div><span class="sector-pct">82%</span></div>
-        <div class="sector-row"><span class="sector-name">Justice</span><div class="sector-bar-bg"><div class="sector-bar-fill" style="width:65%;background:linear-gradient(90deg,var(--amber),#fbbf24);"></div></div><span class="sector-pct">65%</span></div>
-        <div class="sector-row"><span class="sector-name">First Nations</span><div class="sector-bar-bg"><div class="sector-bar-fill" style="width:71%;background:linear-gradient(90deg,var(--emerald),#34d399);"></div></div><span class="sector-pct">71%</span></div>
-        <div class="sector-row"><span class="sector-name">Transit</span><div class="sector-bar-bg"><div class="sector-bar-fill" style="width:58%;background:linear-gradient(90deg,var(--purple),#818cf8);"></div></div><span class="sector-pct">58%</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
+<section class="band"><div class="wrap">
+<div class="sec-head"><h2>What we do</h2><p>Five kinds of work, all on the Microsoft stack your organization probably already pays for. Every engagement starts with the decision you need to make, then works back to the data.</p></div>
+<div class="bento">
+<a class="tile lg" href="services.html#reporting"><h3>Reporting &amp; dashboards</h3><p>Power BI reports that answer one question for one person, fast, with security that follows your org chart.</p><svg class="mini" viewBox="0 0 320 140" preserveAspectRatio="none" aria-hidden="true">
+<g fill="#1F4655"><rect x="0" y="70" width="34" height="70" rx="4"/><rect x="46" y="52" width="34" height="88" rx="4"/><rect x="92" y="60" width="34" height="80" rx="4"/><rect x="138" y="38" width="34" height="102" rx="4"/><rect x="184" y="44" width="34" height="96" rx="4"/></g>
+<rect x="230" y="14" width="34" height="126" rx="4" fill="#FF6B4A"/><rect x="276" y="30" width="34" height="110" rx="4" fill="#1F4655" stroke="#FF6B4A" stroke-dasharray="4 4"/>
+</svg><span class="tools">Power BI, semantic models, row-level security</span></a>
+<a class="tile md" href="services.html#platforms"><h3>Data platforms</h3><p>Pipelines, warehouses and data quality so the numbers agree everywhere they appear.</p><span class="tools">Microsoft Fabric, Azure SQL, Data Factory</span></a>
+<a class="tile md" href="services.html#m365"><h3>Microsoft 365 &amp; SharePoint</h3><p>Shared files, Teams and security set up properly.</p></a>
+<a class="tile md" href="services.html#automation"><h3>Power Platform</h3><p>Apps and workflows that replace re-keying.</p></a>
+<a class="tile md" href="services.html#advisory"><h3>Advisory</h3><p>Assessments, roadmaps, RFP and SOW review.</p></a>
+</div></div></section>
 
-<!-- TRUST STRIP -->
-<div class="trust-strip">
-  <span class="trust-label">Serving</span>
-  <div class="trust-items">
-    <span class="trust-item">BC Health Authorities</span><span class="trust-sep">·</span>
-    <span class="trust-item">First Nations Health Authority</span><span class="trust-sep">·</span>
-    <span class="trust-item">BC Ministry of Justice</span><span class="trust-sep">·</span>
-    <span class="trust-item">TransLink</span><span class="trust-sep">·</span>
-    <span class="trust-item">Indigenous Services Canada</span><span class="trust-sep">·</span>
-    <span class="trust-item">BC Municipalities</span><span class="trust-sep">·</span>
-    <span class="trust-item">Private Enterprise</span>
-  </div>
+<section class="void band"><div class="wrap">
+<div class="sec-head"><h2>Outcomes from real engagements</h2><p>Specific results from specific projects. Full methodology and architecture available on request.</p></div>
+<div class="outcomes">
+<div><b>97%</b><span>less time to produce an emergency department capacity report at a BC health authority</span></div>
+<div><b>$1.2M</b><span>in annual margin leaks surfaced by one Power BI model</span></div>
+<div><b>23 years</b><span>in enterprise IT, more than ten on the Microsoft data stack</span></div>
+<div><b>14</b><span>BC public-sector analytics platforms delivered</span></div>
 </div>
+<div class="essays" style="margin-top:40px"><a class="essay case-link" href="work.html#ed-capacity"><span class="topic">Health</span><h3>Emergency department capacity model with real-time forecasting</h3><p>Regional BC health authority. 1,200 beds, 6 hospital sites, 10-week engagement</p><span class="meta">Read the case study</span></a><a class="essay case-link" href="work.html#stolo"><span class="topic">First Nations</span><h3>Health analytics on Nation-owned infrastructure</h3><p>Stó:lō Health Services. OCAP®-aligned, 14-week engagement</p><span class="meta">Read the case study</span></a><a class="essay case-link" href="work.html#building-supply"><span class="topic">Private sector</span><h3>Operational dashboard for a $40M building supply business</h3><p>Fraser Valley Building Supplies. 4 locations, 84 staff, 6-week engagement</p><span class="meta">Read the case study</span></a></div>
+<div class="hero-actions" style="margin-top:28px"><a class="btn btn-line" href="work.html">See all six case studies</a></div>
+</div></section>
 
-<!-- SERVICES -->
-<section id="services" class="services-bg">
-<div class="section-wrap">
-  <div class="services-header reveal">
-    <div><div class="sec-kicker">What we do</div><h2>Intelligence for every sector in BC</h2></div>
-    <p style="max-width:380px;font-size:15px;">From hospital dashboards to First Nations data sovereignty — analytics that gives decision-makers the clarity they've been missing.</p>
-  </div>
-  <div class="sector-grid reveal">
-    <a href="healthcare.html" class="sector-card"><span class="sector-icon">🏥</span><h3>Healthcare &amp; PHSA</h3><p>Real-time ED analytics, population health dashboards, HIBC integration, and resource planning. PHIA and FOIPPA compliant from day one.</p><div class="tag-row"><span class="tag blue">Power BI</span><span class="tag cyan">HL7 FHIR</span><span class="tag green">PHIA Compliant</span></div></a>
-    <a href="justice.html" class="sector-card"><span class="sector-icon">⚖️</span><h3>Justice &amp; Public Safety</h3><p>Case management analytics, recidivism risk models, court scheduling optimization, and BC Corrections reporting with full governance.</p><div class="tag-row"><span class="tag amber">Risk Modeling</span><span class="tag blue">Dynamics 365</span><span class="tag cyan">Azure Gov</span></div></a>
-    <a href="first-nations.html" class="sector-card"><span class="sector-icon">🦅</span><h3>First Nations &amp; Indigenous</h3><p>Data sovereignty first. Community health tracking and FNHA reporting designed with and for communities, following OCAP principles throughout.</p><div class="tag-row"><span class="tag green">OCAP</span><span class="tag amber">Self-Hosted</span><span class="tag blue">FNHA</span></div></a>
-    <a href="transit.html" class="sector-card"><span class="sector-icon">🚇</span><h3>Transit &amp; Transportation</h3><p>Ridership forecasting, maintenance analytics, fare revenue optimization, and real-time dashboards connecting GTFS feeds to executive reporting.</p><div class="tag-row"><span class="tag blue">GTFS-RT</span><span class="tag cyan">Forecasting</span><span class="tag green">Real-Time</span></div></a>
-    <a href="power-platform.html" class="sector-card"><span class="sector-icon">⚡</span><h3>Power Platform</h3><p>PowerApps, Power Automate, Power Pages, and Dataverse — turning business processes into intelligent, automated workflows across your organization.</p><div class="tag-row"><span class="tag blue">PowerApps</span><span class="tag cyan">Power Automate</span><span class="tag amber">Dataverse</span></div></a>
-    <a href="portfolio.html" class="sector-card"><span class="sector-icon">🏢</span><h3>Private &amp; Enterprise</h3><p>Fractional data leadership, sales intelligence, operations dashboards, and financial modeling for BC businesses ready to leverage their data.</p><div class="tag-row"><span class="tag blue">Fractional CDO</span><span class="tag green">ML Models</span><span class="tag amber">Data Strategy</span></div></a>
-  </div>
-</div>
-</section>
+<section class="band"><div class="wrap">
+<div class="sec-head"><h2>Who we work with</h2><p>Sectors where privacy, uptime and accountability matter as much as the dashboard does.</p></div>
+<div class="rows"><a class="row" href="sectors.html#public-safety"><h3>Public safety & emergency communications</h3><p>Operations analytics for corrections, justice and 24/7 emergency services, where stale numbers and downtime are not options.</p><span class="go">Read more</span></a><a class="row" href="sectors.html#health"><h3>Health</h3><p>Operational reporting that clinical and administrative teams can trust, built with role-based access and privacy review from the start.</p><span class="go">Read more</span></a><a class="row" href="sectors.html#first-nations"><h3>First Nations</h3><p>Analytics designed around OCAP® principles: the Nation owns, controls and keeps the data, the platform and the know-how.</p><span class="go">Read more</span></a><a class="row" href="sectors.html#transit"><h3>Transit & transportation</h3><p>Ridership, on-time performance and capacity reporting from GTFS and operational feeds.</p><span class="go">Read more</span></a><a class="row" href="sectors.html#community"><h3>Non-profits & small business</h3><p>Microsoft 365, SharePoint and Power Platform set up properly, often on non-profit licensing, so records stop living on laptops.</p><span class="go">Read more</span></a></div>
+</div></section>
 
-<!-- PROCESS -->
-<section id="process" class="process-bg">
-<div class="section-wrap">
-  <div class="reveal" style="text-align:center;margin-bottom:8px;">
-    <div class="sec-kicker" style="justify-content:center;">How we work</div>
-    <h2>From data chaos to boardroom clarity</h2>
-  </div>
-  <div class="process-grid reveal">
-    <div class="process-card"><span class="proc-num">// 01</span><span class="proc-icon">🔍</span><h4>Discovery &amp; Scoping</h4><p>Stakeholder interviews, data inventory, requirements mapping. You get a clear brief with deliverables, timeline, and metrics you can hold us to.</p></div>
-    <div class="process-card"><span class="proc-num">// 02</span><span class="proc-icon">🏗️</span><h4>Architecture Design</h4><p>Data model, source mapping, governance framework, privacy impact assessment. Built to BC government standards from the foundation up.</p></div>
-    <div class="process-card"><span class="proc-num">// 03</span><span class="proc-icon">⚡</span><h4>Sprint &amp; Iterate</h4><p>Agile two-week sprints with bi-weekly stakeholder demos. Reports and pipelines built and validated continuously — no surprises at launch.</p></div>
-    <div class="process-card"><span class="proc-num">// 04</span><span class="proc-icon">🚀</span><h4>Deploy &amp; Evolve</h4><p>Production deployment, user training, full documentation handoff, and optional managed service for ongoing support as your needs grow.</p></div>
-  </div>
-</div>
-</section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="sec-head"><h2>How an engagement runs</h2><p>Fixed scope, a written proposal before any technical work, and a handover your team can run without us.</p></div>
+<div class="steps">
+<div class="step"><h3>Discovery call</h3><p>Thirty minutes about the decision you can't make yet, not the technology.</p><span class="when">Free</span></div>
+<div class="step"><h3>Proposal</h3><p>Scope, milestones, fee, security and privacy plan. Signed before work starts.</p><span class="when">Week 1 to 2</span></div>
+<div class="step"><h3>Build</h3><p>Working software in your tenant by the midpoint, with weekly check-ins.</p><span class="when">Typically 4 to 10 weeks</span></div>
+<div class="step"><h3>Handover</h3><p>Documentation, training and admin access returned. Optional support after.</p><span class="when">Final week</span></div>
+</div></div></section>
 
-<!-- GOVERNMENT BIDS -->
-<section id="government" class="gov-bg">
-<div class="section-wrap">
-  <div class="reveal"><div class="sec-kicker">Government work</div><h2>Actively bidding across BC and Canada</h2><p style="max-width:540px;margin-top:12px;">Registered, insured, and responding to RFPs, RFQs, and standing offers on every major public procurement platform.</p></div>
-  <div class="bid-grid reveal">
-    <div class="bid-card"><span class="bid-tag">Provincial · Primary</span><h4>BC Bid</h4><p>Main BC government procurement portal. Daily keyword alerts for analytics, Power BI, data, and reporting across all ministries and health authorities.</p><a href="https://bcbid.gov.bc.ca" target="_blank" class="bid-link">bcbid.gov.bc.ca →</a></div>
-    <div class="bid-card"><span class="bid-tag">Federal · Primary</span><h4>Canada Buys</h4><p>Federal procurement portal. Critical for Indigenous Services Canada, PHAC, Statistics Canada, ESDC, and federal health analytics opportunities.</p><a href="https://canadabuys.canada.ca" target="_blank" class="bid-link">canadabuys.canada.ca →</a></div>
-    <div class="bid-card"><span class="bid-tag">Multi-Sector · Subscription</span><h4>MERX</h4><p>Covers TransLink, BC Hydro, ICBC, Port Metro Vancouver, and municipal contracts not listed on BC Bid. Essential for transit and Crown corp work.</p><a href="https://merx.com" target="_blank" class="bid-link">merx.com →</a></div>
-    <div class="bid-card"><span class="bid-tag">Standing Offer · Pre-Qualified</span><h4>SSBC Vendor of Record</h4><p>Pre-qualified vendor arrangements through Shared Services BC. Listed vendors are engaged directly without a full RFP — the preferred path for repeat government work.</p><a href="mailto:rfp@nullandvoid.ca" class="bid-link">Submit an RFP →</a></div>
-  </div>
-</div>
-</section>
+<section class="glacier band"><div class="wrap buyer">
+<div><h2>Buying from the public sector?</h2><p class="lede">Everything a procurement officer asks for in the first email, in one place.</p>
+<div class="hero-actions"><a class="btn btn-line" href="government.html">Full procurement details</a></div></div>
+<table class="spec"><tbody>
+<tr><th scope="row">Legal name</th><td>Null&amp;Void Analytics Inc.</td></tr>
+<tr><th scope="row">Incorporation</th><td>Canada Business Corporations Act, No. 1821984-2</td></tr>
+<tr><th scope="row">BC registration</th><td>Extraprovincial A0143576</td></tr>
+<tr><th scope="row">Business number</th><td>754818375 (GST 754818375 RT0001)</td></tr>
+<tr><th scope="row">Industry codes</th><td>NAICS 541512, 541611</td></tr>
+<tr><th scope="row">Procurement</th><td>Registered on BC Bid, CanadaBuys and MERX</td></tr>
+<tr><th scope="row">Microsoft</th><td>Azure certified; Power BI partner</td></tr>
+</tbody></table></div></section>
 
-<!-- CTA -->
-<section id="contact" style="background:var(--card);border-top:1px solid var(--border);">
-<div class="cta-inner reveal">
-  <div>
-    <div class="sec-kicker">Get started</div>
-    <h2>Ready to make your data work harder?</h2>
-    <p style="margin-top:14px;font-size:16px;">Book a 30-minute discovery call. No obligation — just a direct conversation about your data challenges and what's achievable.</p>
-  </div>
-  <div>
-    <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-end;">
-      <a href="mailto:hello@nullandvoid.ca" class="btn-pri" style="font-size:15px;padding:15px 34px;">Book a discovery call</a>
-      <a href="mailto:rfp@nullandvoid.ca" class="btn-sec">Submit an RFP</a>
-      <div class="contact-info">hello@nullandvoid.ca<br>Langley, BC · Canada<br>GST / PST Registered</div>
-    </div>
-  </div>
+<section class="band"><div class="wrap">
+<div class="sec-head"><h2>Insights</h2><p>Practical notes on public-sector analytics: what tends to fail, and what to do instead.</p></div>
+<div class="essays"><a class="essay" href="blog-pbi-fails.html"><span class="topic">Government</span><h3>Why most government Power BI reports fail to drive decisions</h3><p>Dashboards that look impressive but change no one's decisions, and the four habits that fix them.</p><span class="meta">8 min read</span></a><a class="essay" href="blog-ocap.html"><span class="topic">First Nations</span><h3>OCAP® in practice, not in slides</h3><p>What Ownership, Control, Access and Possession mean as architecture decisions, and one question that tests any vendor.</p><span class="meta">7 min read</span></a><a class="essay" href="blog-ed-analytics.html"><span class="topic">Health</span><h3>Building emergency department analytics that charge nurses actually use</h3><p>A retrospective: shadow the shift, validate against decisions, put it where people already look, and stop adding features.</p><span class="meta">11 min read</span></a></div></div></section>
+<section class="void band"><div class="wrap cta">
+<div><h2>Tell us about a decision you can't quite make yet.</h2>
+<p>Thirty minutes by phone or Teams. No deck. If we're not the right fit, we'll say so and point you to someone who is.</p></div>
+<div class="hero-actions"><a class="btn btn-signal" href="contact.html">Book a discovery call</a><a class="btn btn-line" href="government.html">Procurement details</a></div>
+</div></section>
+</main>
+<footer class="site-foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="#E7EFEF" stroke-width="3"/><path d="M6 26 26 6" stroke="#FF6B4A" stroke-width="3.2" stroke-linecap="round"/></svg><span>Null&amp;Void <small>Analytics</small></span></a>
+<p style="margin-top:14px;max-width:38ch">Data, reporting and Microsoft 365 consulting for BC public-sector teams, First Nations, non-profits and growing businesses.</p>
+<p>hello@nullandvoid.ca<br>Langley, British Columbia</p></div>
+<div><h4>Services</h4><ul><li><a href="services.html#reporting">Reporting &amp; dashboards</a></li><li><a href="services.html#platforms">Data platforms</a></li><li><a href="services.html#m365">Microsoft 365 &amp; SharePoint</a></li><li><a href="services.html#automation">Power Platform</a></li><li><a href="support.html">Ongoing support</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="insights.html">Insights</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h4>Public sector</h4><ul><li><a href="government.html">Procurement details</a></li><li><a href="data-governance.html">How we handle data</a></li><li><a href="privacy-policy.html">Privacy policy</a></li><li><a href="https://bcbid.gov.bc.ca" rel="noopener">BC Bid</a></li><li><a href="https://canadabuys.canada.ca" rel="noopener">CanadaBuys</a></li><li><a href="https://www.merx.com" rel="noopener">MERX</a></li></ul></div>
 </div>
-</section>
-<script>
-(function(){var s=document.createElement('style');s.textContent='.hero h1,.hero .eyebrow,.hero .hero-desc,.hero .hero-cta{opacity:1!important;transform:none!important;}';document.head.appendChild(s);})();
-</script>
-
-<footer>
-<div class="footer-inner">
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="footer-logo-name">Null<span>&amp;Void</span> Analytics Inc.</div>
-      <p>BC-based analytics consulting delivering data intelligence to public and private sector clients across British Columbia. Microsoft Azure certified.</p>
-    </div>
-    <div class="footer-col"><h5>Services</h5><ul>
-      <li><a href="healthcare.html">Healthcare Analytics</a></li>
-      <li><a href="justice.html">Justice &amp; Safety</a></li>
-      <li><a href="first-nations.html">First Nations</a></li>
-      <li><a href="transit.html">Transit Analytics</a></li>
-      <li><a href="power-platform.html">Power Platform</a></li>
-    </ul></div>
-    <div class="footer-col"><h5>Company</h5><ul>
-      <li><a href="about.html">About</a></li>
-      <li><a href="portfolio.html">Portfolio</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="data-governance.html">Data Governance</a></li>
-      <li><a href="privacy-policy.html">Privacy Policy</a></li>
-    </ul></div>
-    <div class="footer-col"><h5>Procurement</h5><ul>
-      <li><a href="https://bcbid.gov.bc.ca" target="_blank">BC Bid</a></li>
-      <li><a href="https://canadabuys.canada.ca" target="_blank">Canada Buys</a></li>
-      <li><a href="https://merx.com" target="_blank">MERX</a></li>
-      <li><a href="mailto:rfp@nullandvoid.ca">Submit an RFP</a></li>
-      <li><a href="mailto:hello@nullandvoid.ca">Contact Us</a></li>
-    </ul></div>
-  </div>
-  <div class="footer-bottom">
-    <span>© 2026 Null&amp;Void Analytics Inc. · Langley, BC · Federal Corp. · GST Registered · nullandvoid.ca</span>
-    <span>Azure Certified · Power BI Partner · FOIPPA Compliant</span>
-  </div>
-</div>
-</footer>
-<script>
-var obs=new IntersectionObserver(function(e){e.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{threshold:0.08});
-document.querySelectorAll('.reveal').forEach(function(el){obs.observe(el);});
-</script>
-</body>
-</html>
+<div class="legal"><span>&copy; <span data-year>2026</span> Null&amp;Void Analytics Inc.</span><span>Federal corporation 1821984-2</span><span>BC registration A0143576</span><span>GST 754818375 RT0001</span><span>Azure certified</span><span>Power BI partner</span></div>
+</div></footer>
+<script src="assets/site.js" defer></script>
+</body></html>

@@ -1,0 +1,14 @@
+# Null&Void Analytics Inc.
+
+> Data, reporting and Microsoft 365 consulting in Langley, British Columbia, for public-sector teams, First Nations, non-profits and growing businesses.
+
+- Legal name: Null&Void Analytics Inc. (Canada Business Corporations Act no. 1821984-2; BC extraprovincial A0143576)
+- Business number 754818375; GST 754818375 RT0001; NAICS 541512, 541611
+- Contact: hello@nullandvoid.ca
+
+## Pages
+- [Services](https://www.nullandvoid.ca/services.html): reporting and dashboards, data platforms, Microsoft 365 and SharePoint, Power Platform, advisory
+- [Sectors](https://www.nullandvoid.ca/sectors.html): public safety and emergency communications, health, First Nations, transit, non-profits and small business
+- [Public-sector buyers](https://www.nullandvoid.ca/government.html): supplier details, contracting, privacy
+- [Ongoing support](https://www.nullandvoid.ca/support.html): block hours and retainers
+- [Insights](https://www.nullandvoid.ca/insights.html): essays on public-sector analytics

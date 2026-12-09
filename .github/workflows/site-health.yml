@@ -1,0 +1,51 @@
+name: Site health check
+on:
+  schedule:
+    - cron: '17 16 * * 3'   # Wednesdays 8:17 am Pacific (GitHub cron is UTC)
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wait for GitHub Pages to publish (push only)
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: Check pages, redirects and content
+        run: |
+          set -u
+          SITE=https://www.nullandvoid.ca
+          FAIL=0; REPORT=""
+          bad(){ REPORT="$REPORT\n- $1"; FAIL=1; }
+          # apex redirects to www over HTTPS
+          LOC=$(curl -sSI -o /dev/null -w '%{redirect_url}' https://nullandvoid.ca/ || true)
+          case "$LOC" in https://www.nullandvoid.ca*) ;; *) bad "apex https://nullandvoid.ca/ does not redirect to www (got '$LOC')";; esac
+          # every sitemap page: 200, has <title> + meta description, no obfuscated email / placeholders
+          for U in $(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//'); do
+            CODE=$(curl -sS -o /tmp/p.html -w '%{http_code}' "$U" || echo 000)
+            [ "$CODE" = "200" ] || { bad "$U returned HTTP $CODE"; continue; }
+            grep -qi '<title>' /tmp/p.html || bad "$U has no <title>"
+            grep -qi 'name="description"' /tmp/p.html || bad "$U has no meta description"
+            grep -qi 'email-protection\|\[email&#160;protected\]\|\[email protected\]' /tmp/p.html && bad "$U shows Cloudflare-obfuscated email (turn off Email Address Obfuscation)"
+            grep -qiE 'lorem ipsum|TODO|placeholder text' /tmp/p.html && bad "$U contains placeholder text"
+          done
+          # old addresses still redirect somewhere that loads
+          for P in healthcare justice first-nations transit power-platform portfolio blog; do
+            CODE=$(curl -sSL -o /dev/null -w '%{http_code}' "$SITE/$P.html" || echo 000)
+            [ "$CODE" = "200" ] || bad "/$P.html (old address) ends in HTTP $CODE"
+          done
+          for F in robots.txt llms.txt sitemap.xml 50a1cce3387067dce0b7e228a0e8dba8.txt googleeb5d1866256b50e6.html; do
+            CODE=$(curl -sS -o /dev/null -w '%{http_code}' "$SITE/$F" || echo 000)
+            [ "$CODE" = "200" ] || bad "/$F returned HTTP $CODE"
+          done
+          # certificate expiry (warn under 21 days)
+          END=$(echo | openssl s_client -servername www.nullandvoid.ca -connect www.nullandvoid.ca:443 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          DAYS=$(( ( $(date -d "$END" +%s) - $(date +%s) ) / 86400 ))
+          [ "$DAYS" -ge 21 ] || bad "HTTPS certificate expires in $DAYS days"
+          if [ $FAIL = 0 ]; then
+            echo "SITE OK — all sitemap pages, redirects and files load; certificate valid for $DAYS days" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            printf "SITE PROBLEMS:$REPORT\n" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi

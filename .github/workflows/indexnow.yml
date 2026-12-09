@@ -1,0 +1,30 @@
+name: Notify search engines (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+      - name: Send changed pages to IndexNow (Bing, Yandex, Seznam, Naver)
+        env:
+          KEY: 50a1cce3387067dce0b7e228a0e8dba8
+          HOST: www.nullandvoid.ca
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FILES=$(grep -o '<loc>[^<]*' sitemap.xml | sed 's/<loc>//')
+          else
+            FILES=$(git diff --name-only HEAD~1 HEAD -- '*.html' | grep -v '^google' | sed "s#^index.html\$##; s#^#https://$HOST/#")
+          fi
+          [ -z "$FILES" ] && { echo "No page changes"; exit 0; }
+          LIST=$(printf '%s\n' $FILES | sed 's/.*/"&"/' | paste -sd, -)
+          echo "Submitting: $LIST"
+          curl -sS -w '\nHTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            -d "{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":[$LIST]}"

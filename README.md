@@ -30,9 +30,3 @@ Static site, hosted on GitHub Pages behind Cloudflare DNS. No build step, no fra
 
 ## Edit content
 Every page is plain HTML. Change text directly in GitHub (pencil icon) and commit.
-
-## Search engine notifications (IndexNow)
-`50a1cce3387067dce0b7e228a0e8dba8.txt` is the public IndexNow key file — keep it at the site root.
-`.github/workflows/indexnow.yml` runs on every push to `main` that changes an `.html` file or the sitemap:
-it waits for GitHub Pages to publish, then tells Bing (and other IndexNow engines) which pages changed.
-Run it by hand from the Actions tab ("Run workflow") to resubmit every page in the sitemap.

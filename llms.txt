@@ -11,4 +11,5 @@
 - [Sectors](https://www.nullandvoid.ca/sectors.html): public safety and emergency communications, health, First Nations, transit, non-profits and small business
 - [Public-sector buyers](https://www.nullandvoid.ca/government.html): supplier details, contracting, privacy
 - [Ongoing support](https://www.nullandvoid.ca/support.html): block hours and retainers
+- [Fixed-price packages](https://www.nullandvoid.ca/packages.html): M365 Health Check, Power BI Rescue, Data and Reporting Roadmap, Power BI Governance Kit
 - [Insights](https://www.nullandvoid.ca/insights.html): essays on public-sector analytics
